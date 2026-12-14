@@ -46,6 +46,7 @@
     /* Cards & Controls */
     .cardx{background:#fff;border:1px solid #e7ece9;border-radius:16px;box-shadow:var(--shadow)}
     .page{display:none}.page.active{display:block}
+    html.public-mode #adminNavLabel,html.public-mode .side-link[data-page="admin"],html.public-mode #page-admin{display:none!important}
     .page-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;padding:18px 22px;background:linear-gradient(115deg,#fff 0%,#f5f9f7 100%);border:1px solid #e3ebe7;border-radius:16px;box-shadow:var(--shadow)}
     .page-heading h1{font-size:1.55rem;font-weight:750;letter-spacing:-.025em;margin:0 0 4px;color:var(--ink)}
     .page-heading p{margin:0;color:var(--muted);font-size:.82rem}
@@ -219,7 +220,7 @@
     <button class="side-link active" data-page="performance"><i class="bi bi-grid-1x2-fill" aria-hidden="true"></i><span>Resumen general</span></button>
     <button class="side-link" data-page="sare"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><span>Avance por SARE</span></button>
     <button class="side-link" data-page="individual"><i class="bi bi-person-badge-fill" aria-hidden="true"></i><span>Servidores educativos</span></button>
-    <div class="nav-label">Sistema</div>
+    <div class="nav-label" id="adminNavLabel">Sistema</div>
     <button class="side-link" data-page="admin"><i class="bi bi-cloud-arrow-up-fill" aria-hidden="true"></i><span>Archivos y operativos</span></button>
     <div class="sidebar-bottom" id="runtimeNote"><i class="bi bi-cloud-check me-1"></i> Datos del operativo publicados.</div>
   </aside>
@@ -3249,7 +3250,8 @@
   function showPage(page,options={}) {
     const requested=page==="territorial"?"sare":page;
     const validPages=["performance","sare","individual","admin"];
-    const target=validPages.includes(requested)?requested:"performance";
+    const isPublicMode=document.documentElement.classList.contains("public-mode");
+    const target=validPages.includes(requested)&&!(isPublicMode&&requested==="admin")?requested:"performance";
     document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===`page-${target}`));
     $("globalQueryBar").hidden=target==="admin";
     if(target==="individual"&&!options.preserveReturn)state.individualReturn=null;
